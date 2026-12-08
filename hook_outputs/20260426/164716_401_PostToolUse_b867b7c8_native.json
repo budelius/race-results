@@ -1,0 +1,21 @@
+{
+  "session_id": "b867b7c8-c033-49a4-be31-859229479f71",
+  "transcript_path": "C:\\Users\\budel\\.claude\\projects\\T--projects-Health-race-results\\b867b7c8-c033-49a4-be31-859229479f71.jsonl",
+  "cwd": "T:\\projects\\Health\\race-results",
+  "permission_mode": "auto",
+  "hook_event_name": "PostToolUse",
+  "tool_name": "Bash",
+  "tool_input": {
+    "command": "cd T:/projects/Health/race-results && python scrape.py 351313 -o data/participants_351313.json 2>&1 | tail -3 && python stats.py data/participants_351313.json > data/stats_351313.md && head -50 data/stats_351313.md && echo --- && wc -l data/stats_351313.md",
+    "description": "Final scrape + stats"
+  },
+  "tool_response": {
+    "stdout": "    Teilnehmerlisten|TeilnehmerlisteABC contest=14 (Kids Trail): 91 rows\r\n[*] Filtered 100 placeholder rows (no name); use --keep-empty to retain.\r\n[+] Wrote data/participants_351313.json: 8111 participants\r\n# Race 351313 — Participant Statistics\r\n\r\n**Total participants:** 8111\r\n\r\n### Contests\r\n\r\n| Value | Count | Share |\r\n|---|---:|---:|\r\n| K25 – Trailhalbmarathon | 2097 | 25.9% |\r\n| K42 – Trailmarathon | 1285 | 15.8% |\r\n| K15 – Rookie Trailrun | 977 | 12.0% |\r\n| K65 – Panorama Ultra Trail | 866 | 10.7% |\r\n| K35 – Discovery Race | 777 | 9.6% |\r\n| K7 - Nighttrail | 559 | 6.9% |\r\n| K85 – Heart of the Alps Ultra | 390 | 4.8% |\r\n| K7 - Business Trail | 369 | 4.5% |\r\n| K110 – Masters of Innsbruck | 354 | 4.4% |\r\n| VTC - Vertical | 323 | 4.0% |\r\n| Kids Trail | 91 | 1.1% |\r\n| YTR - Young Talents Race | 23 | 0.3% |\r\n\r\n### Gender\r\n\r\n| Value | Count | Share |\r\n|---|---:|---:|\r\n| M | 4918 | 60.6% |\r\n| F | 3193 | 39.4% |\r\n\r\n### Countries (86 unique)\r\n\r\n| Value | Count | Share |\r\n|---|---:|---:|\r\n| GER | 4494 | 55.4% |\r\n| AUT | 1822 | 22.5% |\r\n| (unknown) | 334 | 4.1% |\r\n| NED | 292 | 3.6% |\r\n| ITA | 197 | 2.4% |\r\n| SUI | 136 | 1.7% |\r\n| FRA | 96 | 1.2% |\r\n| GBR | 90 | 1.1% |\r\n| LUX | 64 | 0.8% |\r\n| USA | 59 | 0.7% |\r\n| ESP | 52 | 0.6% |\r\n| BEL | 51 | 0.6% |\r\n| CZE | 45 | 0.6% |\r\n| FIN | 28 | 0.3% |\r\n| HUN | 27 | 0.3% |\r\n| POL | 20 | 0.2% |\r\n| POR | 20 | 0.2% |\r\n| SWE | 20 | 0.2% |\r\n---\n150 data/stats_351313.md",
+    "stderr": "",
+    "interrupted": false,
+    "isImage": false,
+    "noOutputExpected": false
+  },
+  "tool_use_id": "toolu_01YNyXrppPwvasqq17kLQnN6",
+  "duration_ms": 6309
+}

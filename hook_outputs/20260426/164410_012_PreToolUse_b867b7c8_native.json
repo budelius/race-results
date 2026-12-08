@@ -1,0 +1,15 @@
+{
+  "session_id": "b867b7c8-c033-49a4-be31-859229479f71",
+  "transcript_path": "C:\\Users\\budel\\.claude\\projects\\T--projects-Health-race-results\\b867b7c8-c033-49a4-be31-859229479f71.jsonl",
+  "cwd": "T:\\projects\\Health\\race-results",
+  "permission_mode": "auto",
+  "hook_event_name": "PreToolUse",
+  "tool_name": "Edit",
+  "tool_input": {
+    "file_path": "T:\\projects\\Health\\race-results\\scrape.py",
+    "old_string": "def fetch_list(event_id: str, key: str, list_name: str, contest: str, list_id: str) -> dict:\n    params = {\n        \"key\": key,\n        \"listname\": list_name,\n        \"page\": \"participants\",\n        \"contest\": contest,\n        \"r\": \"all\",\n        \"l\": list_id,\n    }\n    url = f\"{BASE}/{event_id}/RRPublish/data/list?\" + urllib.parse.urlencode(params)\n    return _get_json(url)",
+    "new_string": "def fetch_list(event_id: str, key: str, list_name: str, contest: str, list_id: str) -> dict:\n    params = {\n        \"key\": key,\n        \"listname\": list_name,\n        \"page\": \"participants\",\n        \"contest\": contest,\n        \"r\": \"all\",\n        \"l\": list_id,\n    }\n    url = f\"{BASE}/{event_id}/RRPublish/data/list?\" + urllib.parse.urlencode(params)\n    return _get_json(url)\n\n\ndef parse_contests(cfg: dict) -> dict[str, str]:\n    \"\"\"Return {contest_id_str: contest_name} from the event config.\"\"\"\n    raw = cfg.get(\"contests\")\n    out: dict[str, str] = {}\n    if isinstance(raw, dict):\n        for k, v in raw.items():\n            out[str(k)] = str(v)\n    elif isinstance(raw, list):\n        for item in raw:\n            if isinstance(item, dict):\n                out[str(item.get(\"ID\") or item.get(\"id\") or \"\")] = str(item.get(\"name\") or item.get(\"Name\") or \"\")\n    return out",
+    "replace_all": false
+  },
+  "tool_use_id": "toolu_014eabuRPfCcj61cHJZqF6wz"
+}

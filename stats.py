@@ -156,6 +156,13 @@ def main() -> int:
                     rows.append(r)
 
     stats = analyze(rows)
+    # Force UTF-8 on stdout so non-ASCII race/club names don't break on
+    # consoles that default to a legacy code page (e.g. Windows cp1252).
+    try:
+        sys.stdout.reconfigure(encoding="utf-8")
+    except (AttributeError, ValueError):
+        pass
+
     if args.json:
         json.dump(stats, sys.stdout, ensure_ascii=False, indent=2)
         sys.stdout.write("\n")

@@ -1,0 +1,13 @@
+{
+  "session_id": "b867b7c8-c033-49a4-be31-859229479f71",
+  "transcript_path": "C:\\Users\\budel\\.claude\\projects\\T--projects-Health-race-results\\b867b7c8-c033-49a4-be31-859229479f71.jsonl",
+  "cwd": "T:\\projects\\Health\\race-results",
+  "permission_mode": "auto",
+  "hook_event_name": "PreToolUse",
+  "tool_name": "Bash",
+  "tool_input": {
+    "command": "cd T:/projects/Health/race-results && python scrape.py 351313 -o data/participants_351313.json 2>&1",
+    "description": "Re-run scraper with contest mapping fix"
+  },
+  "tool_use_id": "toolu_01TpwQu6YUMVN3p4SpaTM1y4"
+}

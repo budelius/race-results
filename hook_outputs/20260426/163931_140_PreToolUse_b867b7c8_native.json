@@ -1,0 +1,13 @@
+{
+  "session_id": "b867b7c8-c033-49a4-be31-859229479f71",
+  "transcript_path": "C:\\Users\\budel\\.claude\\projects\\T--projects-Health-race-results\\b867b7c8-c033-49a4-be31-859229479f71.jsonl",
+  "cwd": "T:\\projects\\Health\\race-results",
+  "permission_mode": "auto",
+  "hook_event_name": "PreToolUse",
+  "tool_name": "Bash",
+  "tool_input": {
+    "command": "curl -sS -A \"Mozilla/5.0\" \"https://my.raceresult.com/351313/RRPublish/data/list?key=3081b1e804ff863ad806c5ad79c0e162&listname=Teilnehmerlisten%7CTeilnehmerlisteABC&page=participants&contest=0&r=all&l=ED7BB0\" 2>&1 | head -100",
+    "description": "Try list endpoint with correct params"
+  },
+  "tool_use_id": "toolu_01F3SiLF7WLiFUUvMyjmPnR1"
+}

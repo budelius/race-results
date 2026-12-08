@@ -1,0 +1,21 @@
+{
+  "session_id": "b867b7c8-c033-49a4-be31-859229479f71",
+  "transcript_path": "C:\\Users\\budel\\.claude\\projects\\T--projects-Health-race-results\\b867b7c8-c033-49a4-be31-859229479f71.jsonl",
+  "cwd": "T:\\projects\\Health\\race-results",
+  "permission_mode": "auto",
+  "hook_event_name": "PostToolUse",
+  "tool_name": "Bash",
+  "tool_input": {
+    "command": "cd T:/projects/Health/race-results && python stats.py data/participants_351313.json 2>&1 | head -100",
+    "description": "Generate stats report"
+  },
+  "tool_response": {
+    "stdout": "# Race 351313 — Participant Statistics\r\n\r\n**Total participants:** 8111\r\n\r\n### Contests\r\n\r\n| Value | Count | Share |\r\n|---|---:|---:|\r\n| K25 – Trailhalbmarathon | 2097 | 25.9% |\r\n| K42 – Trailmarathon | 1285 | 15.8% |\r\n| K15 – Rookie Trailrun | 977 | 12.0% |\r\n| K65 – Panorama Ultra Trail | 866 | 10.7% |\r\n| K35 – Discovery Race | 777 | 9.6% |\r\n| K7 - Nighttrail | 559 | 6.9% |\r\n| K85 – Heart of the Alps Ultra | 390 | 4.8% |\r\n| K7 - Business Trail | 369 | 4.5% |\r\n| K110 – Masters of Innsbruck | 354 | 4.4% |\r\n| VTC - Vertical | 323 | 4.0% |\r\n| Kids Trail | 91 | 1.1% |\r\n| YTR - Young Talents Race | 23 | 0.3% |\r\n\r\n### Gender\r\n\r\n| Value | Count | Share |\r\n|---|---:|---:|\r\n| M | 4918 | 60.6% |\r\n| F | 3193 | 39.4% |\r\n\r\n### Countries (101 unique)\r\n\r\n| Value | Count | Share |\r\n|---|---:|---:|\r\n| GER | 4168 | 51.4% |\r\n| AUT | 1557 | 19.2% |\r\n| (unknown) | 334 | 4.1% |\r\n| Deutschland | 326 | 4.0% |\r\n| Österreich | 265 | 3.3% |\r\n| NED | 249 | 3.1% |\r\n| ITA | 178 | 2.2% |\r\n| SUI | 131 | 1.6% |\r\n| FRA | 92 | 1.1% |\r\n| GBR | 79 | 1.0% |\r\n| LUX | 58 | 0.7% |\r\n| USA | 57 | 0.7% |\r\n| ESP | 49 | 0.6% |\r\n| CZE | 45 | 0.6% |\r\n| BEL | 44 | 0.5% |\r\n| Nederland/Holland | 43 | 0.5% |\r\n| FIN | 28 | 0.3% |\r\n| HUN | 27 | 0.3% |\r\n| POL | 20 | 0.2% |\r\n| Italia | 19 | 0.2% |\r\n| SWE | 18 | 0.2% |\r\n| POR | 17 | 0.2% |\r\n| IRL | 17 | 0.2% |\r\n| SVK | 15 | 0.2% |\r\n| MEX | 11 | 0.1% |\r\n| NOR | 11 | 0.1% |\r\n| CAN | 11 | 0.1% |\r\n| United Kingdom | 11 | 0.1% |\r\n| RUS | 10 | 0.1% |\r\n| LIE | 10 | 0.1% |\r\n| CRO | 10 | 0.1% |\r\n| AUS | 9 | 0.1% |\r\n| BUL | 9 | 0.1% |\r\n| CHN | 8 | 0.1% |\r\n| RSA | 8 | 0.1% |\r\n| GRE | 7 | 0.1% |\r\n| NZL | 7 | 0.1% |\r\n| Belgique | 7 | 0.1% |\r\n| BRA | 6 | 0.1% |\r\n| TUN | 6 | 0.1% |\r\n| DEN | 6 | 0.1% |\r\n| ROU | 6 | 0.1% |\r\n| Luxembourg | 6 | 0.1% |\r\n| TUR | 5 | 0.1% |\r\n| COL | 5 | 0.1% |\r\n| UKR | 5 | 0.1% |\r\n| CHI | 5 | 0.1% |\r\n| Schweiz | 5 | 0.1% |\r\n| ISR | 4 | 0.0% |\r\n| France | 4 | 0.0% |\r\n| IRI | 3 | 0.0% |\r\n| LAT | 3 | 0.0% |\r\n| JPN | 3 | 0.0% |\r\n| VIE | 3 | 0.0% |\r\n| LTU | 3 | 0.0% |\r\n| IND | 3 | 0.0% |\r\n| SRB | 3 | 0.0% |\r\n| España | 3 | 0.0% |\r\n| Portugal | 3 | 0.0% |\r\n| AFG | 2 | 0.0% |\r\n| ESA | 2 | 0.0% |\r\n| BIH | 2 | 0.0% |\r\n| EST | 2 | 0.0% |\r\n| ARG | 2 | 0.0% |\r\n| ECU | 2 | 0.0% |\r\n| Hrvatska | 2 | 0.0% |\r\n| Sverige | 2 | 0.0% |\r\n| United States of America | 2 | 0.0% |",
+    "stderr": "",
+    "interrupted": false,
+    "isImage": false,
+    "noOutputExpected": false
+  },
+  "tool_use_id": "toolu_014TMthV6pmfyLEma39iAWMY",
+  "duration_ms": 274
+}

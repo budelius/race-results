@@ -1,0 +1,13 @@
+{
+  "session_id": "b867b7c8-c033-49a4-be31-859229479f71",
+  "transcript_path": "C:\\Users\\budel\\.claude\\projects\\T--projects-Health-race-results\\b867b7c8-c033-49a4-be31-859229479f71.jsonl",
+  "cwd": "T:\\projects\\Health\\race-results",
+  "permission_mode": "auto",
+  "hook_event_name": "PreToolUse",
+  "tool_name": "Bash",
+  "tool_input": {
+    "command": "cd T:/projects/Health/race-results && python scrape.py 351313 -o data/participants_351313.json 2>&1 | tail -5 && python stats.py data/participants_351313.json > data/stats_351313.md 2>&1 && head -55 data/stats_351313.md",
+    "description": "Re-scrape, generate stats, show top of report"
+  },
+  "tool_use_id": "toolu_0181jDL4smJsT3RpEXUsR3hH"
+}

@@ -1,0 +1,21 @@
+{
+  "session_id": "b867b7c8-c033-49a4-be31-859229479f71",
+  "transcript_path": "C:\\Users\\budel\\.claude\\projects\\T--projects-Health-race-results\\b867b7c8-c033-49a4-be31-859229479f71.jsonl",
+  "cwd": "T:\\projects\\Health\\race-results",
+  "permission_mode": "auto",
+  "hook_event_name": "PostToolUse",
+  "tool_name": "Bash",
+  "tool_input": {
+    "command": "rm T:/projects/Health/race-results/data/_probe.json T:/projects/Health/race-results/data/participants_351313.json 2>/dev/null; ls T:/projects/Health/race-results/data/",
+    "description": "Clean probe artifacts"
+  },
+  "tool_response": {
+    "stdout": "TeilnehmerlistenTeilnehmerlisteABC.pdf",
+    "stderr": "",
+    "interrupted": false,
+    "isImage": false,
+    "noOutputExpected": false
+  },
+  "tool_use_id": "toolu_013fnR16ARnqgHqsi8ff4GZb",
+  "duration_ms": 282
+}

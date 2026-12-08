@@ -1,0 +1,13 @@
+{
+  "session_id": "b867b7c8-c033-49a4-be31-859229479f71",
+  "transcript_path": "C:\\Users\\budel\\.claude\\projects\\T--projects-Health-race-results\\b867b7c8-c033-49a4-be31-859229479f71.jsonl",
+  "cwd": "T:\\projects\\Health\\race-results",
+  "permission_mode": "auto",
+  "hook_event_name": "PreToolUse",
+  "tool_name": "Bash",
+  "tool_input": {
+    "command": "python -c \"\nimport json\nd = json.load(open(r'T:/projects/Health/race-results/data/_probe.json', encoding='utf-8'))\nprint('DataFields:', d.get('DataFields'))\nprint()\nprint('Group filters:', d.get('groupFilters'))\nprint()\ndata = d['data']\nfor k in list(data.keys())[:3]:\n    rows = data[k]\n    print(f'Group {k!r}: {len(rows)} rows')\n    if rows:\n        print('  row[0]:', rows[0])\n        print('  row[1]:', rows[1] if len(rows) > 1 else None)\n        print('  row[5]:', rows[5] if len(rows) > 5 else None)\ntotal = sum(len(rows) for rows in data.values())\nprint()\nprint('Total rows across all groups:', total)\n\"\n",
+    "description": "Inspect DataFields and totals"
+  },
+  "tool_use_id": "toolu_01UPH9NGJqG7Q6SrKTZ87AJh"
+}

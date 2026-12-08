@@ -1,0 +1,13 @@
+{
+  "session_id": "b867b7c8-c033-49a4-be31-859229479f71",
+  "transcript_path": "C:\\Users\\budel\\.claude\\projects\\T--projects-Health-race-results\\b867b7c8-c033-49a4-be31-859229479f71.jsonl",
+  "cwd": "T:\\projects\\Health\\race-results",
+  "permission_mode": "auto",
+  "hook_event_name": "PreToolUse",
+  "tool_name": "Bash",
+  "tool_input": {
+    "command": "curl -sS -A \"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36\" \"https://my.raceresult.com/351313/RRPublish/data/config?page=participants&noname=true\" 2>&1 | head -200",
+    "description": "Inspect raw config response"
+  },
+  "tool_use_id": "toolu_01RGB8xkrQasWGi84GLjZr2V"
+}

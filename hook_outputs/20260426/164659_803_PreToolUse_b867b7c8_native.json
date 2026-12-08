@@ -1,0 +1,15 @@
+{
+  "session_id": "b867b7c8-c033-49a4-be31-859229479f71",
+  "transcript_path": "C:\\Users\\budel\\.claude\\projects\\T--projects-Health-race-results\\b867b7c8-c033-49a4-be31-859229479f71.jsonl",
+  "cwd": "T:\\projects\\Health\\race-results",
+  "permission_mode": "auto",
+  "hook_event_name": "PreToolUse",
+  "tool_name": "Edit",
+  "tool_input": {
+    "file_path": "T:\\projects\\Health\\race-results\\scrape.py",
+    "old_string": "            record = {}\n            for out_key, src_idx in zip(out_keys, keep_idx):\n                if src_idx < len(row):\n                    record[out_key] = row[src_idx]\n            if contest_label and not record.get(\"Contest\"):\n                record[\"Contest\"] = contest_label\n            rows.append(record)\n    return rows",
+    "new_string": "            record = {}\n            for out_key, src_idx in zip(out_keys, keep_idx):\n                if src_idx < len(row):\n                    val = row[src_idx]\n                    if out_key == \"Nation\":\n                        val = _normalize_nation(val)\n                    record[out_key] = val\n            if contest_label and not record.get(\"Contest\"):\n                record[\"Contest\"] = contest_label\n            rows.append(record)\n    return rows",
+    "replace_all": false
+  },
+  "tool_use_id": "toolu_012wiEsYvx7PfCTMR92vJTnQ"
+}

@@ -1,0 +1,15 @@
+{
+  "session_id": "b867b7c8-c033-49a4-be31-859229479f71",
+  "transcript_path": "C:\\Users\\budel\\.claude\\projects\\T--projects-Health-race-results\\b867b7c8-c033-49a4-be31-859229479f71.jsonl",
+  "cwd": "T:\\projects\\Health\\race-results",
+  "permission_mode": "auto",
+  "hook_event_name": "PreToolUse",
+  "tool_name": "Edit",
+  "tool_input": {
+    "file_path": "T:\\projects\\Health\\race-results\\scrape.py",
+    "old_string": "    \"GenderMF\": \"Sex\",\n    \"NATION.IOCNAME\": \"Nation\",\n    \"NATION\": \"Nation\",",
+    "new_string": "    \"GenderMF\": \"Sex\",\n    \"NATION.IOCNAME\": \"Nation\",\n    \"NATION.HOMENAME\": \"Nation\",\n    \"NATION\": \"Nation\",",
+    "replace_all": false
+  },
+  "tool_use_id": "toolu_01MgkFRKG2Jg7m3LQpgWjxX8"
+}

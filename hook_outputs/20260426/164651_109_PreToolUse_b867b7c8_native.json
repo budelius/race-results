@@ -1,0 +1,15 @@
+{
+  "session_id": "b867b7c8-c033-49a4-be31-859229479f71",
+  "transcript_path": "C:\\Users\\budel\\.claude\\projects\\T--projects-Health-race-results\\b867b7c8-c033-49a4-be31-859229479f71.jsonl",
+  "cwd": "T:\\projects\\Health\\race-results",
+  "permission_mode": "auto",
+  "hook_event_name": "PreToolUse",
+  "tool_name": "Edit",
+  "tool_input": {
+    "file_path": "T:\\projects\\Health\\race-results\\scrape.py",
+    "old_string": "# Background-color formula columns are layout junk, drop them.\nSKIP_FIELD_PATTERNS = (\n    re.compile(r'BG\\(.*\\)', re.IGNORECASE),\n    re.compile(r'^\"BG\\(\"'),\n    re.compile(r'^\"\"$'),\n)",
+    "new_string": "# Background-color formula columns are layout junk, drop them.\nSKIP_FIELD_PATTERNS = (\n    re.compile(r'BG\\(.*\\)', re.IGNORECASE),\n    re.compile(r'^\"BG\\(\"'),\n    re.compile(r'^\"\"$'),\n)\n\n# Some lists return localized country names (NATION.HOMENAME) instead of the\n# 3-letter IOC code (NATION.IOCNAME). For participants present in both kinds of\n# list our dedupe keeps the IOC value, but participants only present in a\n# HOMENAME list would otherwise split the country counts. Normalize the most\n# common ones so stats group cleanly.\nHOMENAME_TO_IOC = {\n    \"deutschland\": \"GER\",\n    \"österreich\": \"AUT\",\n    \"oesterreich\": \"AUT\",\n    \"schweiz\": \"SUI\",\n    \"italia\": \"ITA\",\n    \"italien\": \"ITA\",\n    \"france\": \"FRA\",\n    \"frankreich\": \"FRA\",\n    \"belgique\": \"BEL\",\n    \"belgien\": \"BEL\",\n    \"nederland\": \"NED\",\n    \"nederland/holland\": \"NED\",\n    \"niederlande\": \"NED\",\n    \"luxembourg\": \"LUX\",\n    \"luxemburg\": \"LUX\",\n    \"españa\": \"ESP\",\n    \"spanien\": \"ESP\",\n    \"portugal\": \"POR\",\n    \"sverige\": \"SWE\",\n    \"schweden\": \"SWE\",\n    \"hrvatska\": \"CRO\",\n    \"kroatien\": \"CRO\",\n    \"united kingdom\": \"GBR\",\n    \"großbritannien\": \"GBR\",\n    \"united states of america\": \"USA\",\n    \"vereinigte staaten\": \"USA\",\n}\n\n\ndef _normalize_nation(value: str) -> str:\n    if not isinstance(value, str):\n        return value\n    v = value.strip()\n    if not v or len(v) <= 3:\n        return v\n    return HOMENAME_TO_IOC.get(v.lower(), v)",
+    "replace_all": false
+  },
+  "tool_use_id": "toolu_01Qexo6yZXHM8weG76MuPMAx"
+}

@@ -1,0 +1,8 @@
+{
+  "session_id": "b867b7c8-c033-49a4-be31-859229479f71",
+  "transcript_path": "C:\\Users\\budel\\.claude\\projects\\T--projects-Health-race-results\\b867b7c8-c033-49a4-be31-859229479f71.jsonl",
+  "cwd": "T:\\projects\\Health\\race-results",
+  "permission_mode": "auto",
+  "hook_event_name": "UserPromptSubmit",
+  "prompt": "try that with\n\nhttps://my.raceresult.com/351313/participants\n\nelse use:\n\n\"T:\\projects\\Health\\race-results\\data\\TeilnehmerlistenTeilnehmerlisteABC.pdf\""
+}

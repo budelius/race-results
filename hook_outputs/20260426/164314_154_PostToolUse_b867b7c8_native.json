@@ -1,0 +1,21 @@
+{
+  "session_id": "b867b7c8-c033-49a4-be31-859229479f71",
+  "transcript_path": "C:\\Users\\budel\\.claude\\projects\\T--projects-Health-race-results\\b867b7c8-c033-49a4-be31-859229479f71.jsonl",
+  "cwd": "T:\\projects\\Health\\race-results",
+  "permission_mode": "auto",
+  "hook_event_name": "PostToolUse",
+  "tool_name": "Bash",
+  "tool_input": {
+    "command": "cd T:/projects/Health/race-results && python -c \"import sys; sys.stdout.reconfigure(encoding='utf-8'); exec(open('stats.py').read())\" data/participants_351313.json 2>&1 | head -80",
+    "description": "Run stats with UTF-8 stdout"
+  },
+  "tool_response": {
+    "stdout": "# Race 351313 â€” Participant Statistics\r\n\r\n**Total participants:** 8111\r\n\r\n### Contests\r\n\r\n| Value | Count | Share |\r\n|---|---:|---:|\r\n| K25 – Trailhalbmarathon | 2097 | 25.9% |\r\n| K42 – Trailmarathon | 1285 | 15.8% |\r\n| K15 – Rookie Trailrun | 977 | 12.0% |\r\n| K65 – Panorama Ultra Trail | 866 | 10.7% |\r\n| K35 – Discovery Race | 777 | 9.6% |\r\n| (unknown) | 559 | 6.9% |\r\n| K85 – Heart of the Alps Ultra | 390 | 4.8% |\r\n| K110 – Masters of Innsbruck | 354 | 4.4% |\r\n| VTC - Vertical | 323 | 4.0% |\r\n| Kids Trail | 91 | 1.1% |\r\n| YTR - Young Talents Race | 23 | 0.3% |\r\n| Trail Academy 2026 | 21 | 0.3% |\r\n| MED-EL | 19 | 0.2% |\r\n| Hypo Tirol | 16 | 0.2% |\r\n| Schöffel-LOWA | 12 | 0.1% |\r\n| Innsbruck Tourismus | 11 | 0.1% |\r\n| ILF Running Engineers | 11 | 0.1% |\r\n| Energieagentur Tirol | 10 | 0.1% |\r\n| pro mente Trailfun | 9 | 0.1% |\r\n| TSDRunners | 9 | 0.1% |\r\n| Rotes Kreuz Innsbruck | 9 | 0.1% |\r\n| Bohrerbande | 8 | 0.1% |\r\n| Österreichischer Alpenverein | 8 | 0.1% |\r\n| TIQU | 7 | 0.1% |\r\n| SK+P | 6 | 0.1% |\r\n| Orthopraxis | 5 | 0.1% |\r\n| TLT | 4 | 0.0% |\r\n| iCuRUN | 4 | 0.0% |\r\n| No Nuts No Glory | 4 | 0.0% |\r\n| Spot Market Sprinters | 3 | 0.0% |\r\n| Leonhard Lang Team 4 | 3 | 0.0% |\r\n| Go with the flow ViraT | 3 | 0.0% |\r\n| Stadtwerke Wörgl Männer 1 | 3 | 0.0% |\r\n| TIWAG High‑Voltage Heroes | 3 | 0.0% |\r\n| Wadenkrämpfe | 3 | 0.0% |\r\n| Act with Speed | 3 | 0.0% |\r\n| Bergisel 1809 | 3 | 0.0% |\r\n| Leonhard Lang Team 3 | 3 | 0.0% |\r\n| Coffee to Run | 3 | 0.0% |\r\n| Österreichischer Alpenverein - Knödeltris | 3 | 0.0% |\r\n| Laufende Lebensfreude | 3 | 0.0% |\r\n| Go with the flow | 3 | 0.0% |\r\n| Die schnellen Spritzen | 3 | 0.0% |\r\n| Mein absolutes Lieblingsteam | 3 | 0.0% |\r\n| Accenture 1 | 3 | 0.0% |\r\n| ILF-I love the Flow | 3 | 0.0% |\r\n| Laufrad-Schieber | 3 | 0.0% |\r\n| TEAM STRABAG 2 | 3 | 0.0% |\r\n| Ferchau Runners United | 3 | 0.0% |\r\n| Frauenklinik Innsbruck | 3 | 0.0% |\r\n| TEAM STRABAG 4 | 3 | 0.0% |\r\n| TIWAG Power Queens | 3 | 0.0% |\r\n| Bergisel | 3 | 0.0% |\r\n| Deliver to win | 3 | 0.0% |\r\n| Strain Zero | 3 | 0.0% |\r\n| Österreichischer Alpenverein - Gämse | 3 | 0.0% |\r\n| Grauer Bär | 3 | 0.0% |\r\n| Die Stromschnellen | 3 | 0.0% |\r\n| Kilometerfresser | 3 | 0.0% |\r\n| Leonhard Lang Team 2 | 3 | 0.0% |\r\n| TEAM STRABAG 3 | 3 | 0.0% |\r\n| Sea turtles | 3 | 0.0% |\r\n| Ferchau Endurance Crew | 3 | 0.0% |\r\n| PORR HB 2 | 3 | 0.0% |\r\n| Peak ProFormance | 3 | 0.0% |\r\n| ZE-Power Trio | 3 | 0.0% |\r\n| Watt Läuft?! | 3 | 0.0% |\r\n| Ferchau Power Stride | 3 | 0.0% |\r\n| Stadtwerke Wörgl Männer 2 | 3 | 0.0% |\r\n| Ferchau Endurance Crew 2 | 3 | 0.0% |\r\n| Ferchau Innsbruck | 3 | 0.0% |\r\n| Leonhard Lang Team 6 | 3 | 0.0% |",
+    "stderr": "",
+    "interrupted": false,
+    "isImage": false,
+    "noOutputExpected": false
+  },
+  "tool_use_id": "toolu_013FaS8CAjT5w2bXtD2smgJU",
+  "duration_ms": 291
+}

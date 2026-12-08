@@ -1,0 +1,13 @@
+{
+  "session_id": "b867b7c8-c033-49a4-be31-859229479f71",
+  "transcript_path": "C:\\Users\\budel\\.claude\\projects\\T--projects-Health-race-results\\b867b7c8-c033-49a4-be31-859229479f71.jsonl",
+  "cwd": "T:\\projects\\Health\\race-results",
+  "permission_mode": "auto",
+  "hook_event_name": "PreToolUse",
+  "tool_name": "Bash",
+  "tool_input": {
+    "command": "python -c \"\nimport json\nwith open(r'T:/projects/Health/race-results/data/_probe.json', 'rb') as fh:\n    raw = fh.read()\nprint('first bytes:', raw[:20])\n# try decoding raw\ntext = raw.decode('utf-8')\nimport json\nd = json.loads(text)\ngf = d.get('groupFilters')\nprint('Group filter values:')\nfor v in gf[0]['Values']:\n    print(' ', repr(v))\n\"\n",
+    "description": "Verify encoding of API response"
+  },
+  "tool_use_id": "toolu_018eUX76qDkMbsHCJrrtXX6i"
+}

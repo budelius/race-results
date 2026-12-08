@@ -1,0 +1,21 @@
+{
+  "session_id": "b867b7c8-c033-49a4-be31-859229479f71",
+  "transcript_path": "C:\\Users\\budel\\.claude\\projects\\T--projects-Health-race-results\\b867b7c8-c033-49a4-be31-859229479f71.jsonl",
+  "cwd": "T:\\projects\\Health\\race-results",
+  "permission_mode": "auto",
+  "hook_event_name": "PostToolUse",
+  "tool_name": "Bash",
+  "tool_input": {
+    "command": "python -c \"\nimport json\nwith open(r'T:/projects/Health/race-results/data/_probe.json', 'rb') as fh:\n    raw = fh.read()\nprint('first bytes:', raw[:20])\n# try decoding raw\ntext = raw.decode('utf-8')\nimport json\nd = json.loads(text)\ngf = d.get('groupFilters')\nprint('Group filter values:')\nfor v in gf[0]['Values']:\n    print(' ', repr(v))\n\"\n",
+    "description": "Verify encoding of API response"
+  },
+  "tool_response": {
+    "stdout": "first bytes: b'{\"list\":{\"ListName\":'\r\nGroup filter values:\r\n  'Trail Hunt Race'\r\n  'VTC - Vertical'\r\n  'YTR - Young Talents Race'\r\n  'K110 � Masters of Innsbruck'\r\n  'K85 � Heart of the Alps Ultra'\r\n  'K65 � Panorama Ultra Trail'\r\n  'K42 � Trailmarathon'\r\n  'K35 � Discovery Race'\r\n  'K25 � Trailhalbmarathon'\r\n  'K15 � Rookie Trailrun'\r\n  'K7 - Business Trail'\r\n  'Kids Trail'",
+    "stderr": "",
+    "interrupted": false,
+    "isImage": false,
+    "noOutputExpected": false
+  },
+  "tool_use_id": "toolu_018eUX76qDkMbsHCJrrtXX6i",
+  "duration_ms": 135
+}

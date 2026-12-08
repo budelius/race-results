@@ -1,0 +1,15 @@
+{
+  "session_id": "b867b7c8-c033-49a4-be31-859229479f71",
+  "transcript_path": "C:\\Users\\budel\\.claude\\projects\\T--projects-Health-race-results\\b867b7c8-c033-49a4-be31-859229479f71.jsonl",
+  "cwd": "T:\\projects\\Health\\race-results",
+  "permission_mode": "auto",
+  "hook_event_name": "PreToolUse",
+  "tool_name": "Edit",
+  "tool_input": {
+    "file_path": "T:\\projects\\Health\\race-results\\scrape.py",
+    "old_string": "def dedupe(records: list[dict]) -> list[dict]:\n    seen: dict[str, dict] = {}\n    ordered: list[dict] = []\n    for r in records:\n        pid = str(r.get(\"ID\") or r.get(\"Bib\") or \"\")\n        if not pid:\n            ordered.append(r)\n            continue\n        if pid in seen:\n            # Merge — later entries win on non-empty fields.\n            for k, v in r.items():\n                if v not in (None, \"\", []):\n                    seen[pid][k] = v\n        else:\n            seen[pid] = dict(r)\n            ordered.append(seen[pid])\n    return ordered",
+    "new_string": "def dedupe(records: list[dict]) -> list[dict]:\n    \"\"\"Dedupe by participant ID (falling back to bib).\n\n    Merge policy: first-seen non-empty wins. This matters when the same\n    participant appears in two lists with different field formats (e.g. an\n    IOC country code in one list and the localized country name in another) —\n    we keep whichever value the first list provided rather than letting later\n    lists clobber it.\n    \"\"\"\n    seen: dict[str, dict] = {}\n    ordered: list[dict] = []\n    for r in records:\n        pid = str(r.get(\"ID\") or r.get(\"Bib\") or \"\")\n        if not pid:\n            ordered.append(r)\n            continue\n        if pid in seen:\n            for k, v in r.items():\n                if v in (None, \"\", []):\n                    continue\n                if seen[pid].get(k) in (None, \"\", []):\n                    seen[pid][k] = v\n        else:\n            seen[pid] = dict(r)\n            ordered.append(seen[pid])\n    return ordered",
+    "replace_all": false
+  },
+  "tool_use_id": "toolu_01TfJjSpDDz1pGbLcNBd4HGe"
+}

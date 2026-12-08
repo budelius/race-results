@@ -1,0 +1,15 @@
+{
+  "session_id": "b867b7c8-c033-49a4-be31-859229479f71",
+  "transcript_path": "C:\\Users\\budel\\.claude\\projects\\T--projects-Health-race-results\\b867b7c8-c033-49a4-be31-859229479f71.jsonl",
+  "cwd": "T:\\projects\\Health\\race-results",
+  "permission_mode": "auto",
+  "hook_event_name": "PreToolUse",
+  "tool_name": "Edit",
+  "tool_input": {
+    "file_path": "T:\\projects\\Health\\race-results\\stats.py",
+    "old_string": "    if args.json:\n        json.dump(stats, sys.stdout, ensure_ascii=False, indent=2)\n        sys.stdout.write(\"\\n\")\n    else:\n        sys.stdout.write(render_report(str(event_id), stats))\n    return 0",
+    "new_string": "    # Force UTF-8 on stdout so non-ASCII race/club names don't break on\n    # consoles that default to a legacy code page (e.g. Windows cp1252).\n    try:\n        sys.stdout.reconfigure(encoding=\"utf-8\")\n    except (AttributeError, ValueError):\n        pass\n\n    if args.json:\n        json.dump(stats, sys.stdout, ensure_ascii=False, indent=2)\n        sys.stdout.write(\"\\n\")\n    else:\n        sys.stdout.write(render_report(str(event_id), stats))\n    return 0",
+    "replace_all": false
+  },
+  "tool_use_id": "toolu_01T3T39LgqW3Gu3a7y35RsVH"
+}

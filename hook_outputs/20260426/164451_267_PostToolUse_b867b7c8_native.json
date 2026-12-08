@@ -1,0 +1,47 @@
+{
+  "session_id": "b867b7c8-c033-49a4-be31-859229479f71",
+  "transcript_path": "C:\\Users\\budel\\.claude\\projects\\T--projects-Health-race-results\\b867b7c8-c033-49a4-be31-859229479f71.jsonl",
+  "cwd": "T:\\projects\\Health\\race-results",
+  "permission_mode": "auto",
+  "hook_event_name": "PostToolUse",
+  "tool_name": "Edit",
+  "tool_input": {
+    "file_path": "T:\\projects\\Health\\race-results\\stats.py",
+    "old_string": "    if args.json:\n        json.dump(stats, sys.stdout, ensure_ascii=False, indent=2)\n        sys.stdout.write(\"\\n\")\n    else:\n        sys.stdout.write(render_report(str(event_id), stats))\n    return 0",
+    "new_string": "    # Force UTF-8 on stdout so non-ASCII race/club names don't break on\n    # consoles that default to a legacy code page (e.g. Windows cp1252).\n    try:\n        sys.stdout.reconfigure(encoding=\"utf-8\")\n    except (AttributeError, ValueError):\n        pass\n\n    if args.json:\n        json.dump(stats, sys.stdout, ensure_ascii=False, indent=2)\n        sys.stdout.write(\"\\n\")\n    else:\n        sys.stdout.write(render_report(str(event_id), stats))\n    return 0",
+    "replace_all": false
+  },
+  "tool_response": {
+    "filePath": "T:\\projects\\Health\\race-results\\stats.py",
+    "oldString": "    if args.json:\n        json.dump(stats, sys.stdout, ensure_ascii=False, indent=2)\n        sys.stdout.write(\"\\n\")\n    else:\n        sys.stdout.write(render_report(str(event_id), stats))\n    return 0",
+    "newString": "    # Force UTF-8 on stdout so non-ASCII race/club names don't break on\n    # consoles that default to a legacy code page (e.g. Windows cp1252).\n    try:\n        sys.stdout.reconfigure(encoding=\"utf-8\")\n    except (AttributeError, ValueError):\n        pass\n\n    if args.json:\n        json.dump(stats, sys.stdout, ensure_ascii=False, indent=2)\n        sys.stdout.write(\"\\n\")\n    else:\n        sys.stdout.write(render_report(str(event_id), stats))\n    return 0",
+    "originalFile": "#!/usr/bin/env python3\n\"\"\"Compute participant statistics from a scraped RaceResult JSON file.\n\nReads the bundle produced by ``scrape.py`` and prints a Markdown report covering:\n  - total participants\n  - gender split\n  - country distribution\n  - age-group / class distribution\n  - club / contest breakdown when those fields exist\n\nUsage:\n    python stats.py participants_351313.json\n    python stats.py participants_351313.json --json   # machine readable\n\"\"\"\n\nfrom __future__ import annotations\n\nimport argparse\nimport collections\nimport datetime as dt\nimport json\nimport re\nimport sys\nfrom typing import Iterable\n\nGENDER_KEYS = (\"Sex\", \"Gender\", \"MaleFemale\", \"M/F\", \"M/W\", \"Geschlecht\")\nCOUNTRY_KEYS = (\"Country\", \"Nation\", \"Nationality\", \"Land\", \"Nat.\")\nAGEGROUP_KEYS = (\"AgeGroup\", \"AG\", \"Class\", \"Klasse\", \"Category\", \"Kategorie\")\nCLUB_KEYS = (\"Club\", \"Team\", \"Verein\")\nCONTEST_KEYS = (\"Contest\", \"Wettbewerb\", \"Race\", \"Distance\", \"Strecke\")\nDOB_KEYS = (\"DateOfBirth\", \"DOB\", \"Geburtsdatum\", \"YearOfBirth\", \"YOB\", \"Birthyear\")\n\n\ndef first_present(row: dict, keys: Iterable[str]) -> str | None:\n    for k in keys:\n        if k in row and row[k] not in (None, \"\", \"—\"):\n            return str(row[k]).strip()\n    # Case-insensitive fallback.\n    lower = {k.lower(): k for k in row}\n    for k in keys:\n        ck = lower.get(k.lower())\n        if ck and row[ck] not in (None, \"\", \"—\"):\n            return str(row[ck]).strip()\n    return None\n\n\ndef parse_year(value: str) -> int | None:\n    if not value:\n        return None\n    m = re.search(r\"(19|20)\\d{2}\", value)\n    return int(m.group(0)) if m else None\n\n\ndef derive_age_bucket(year: int, today: dt.date | None = None) -> str:\n    today = today or dt.date.today()\n    age = today.year - year\n    bucket_start = (age // 10) * 10\n    return f\"{bucket_start}-{bucket_start + 9}\"\n\n\ndef histogram(values: Iterable[str | None]) -> list[tuple[str, int]]:\n    counter: collections.Counter[str] = collections.Counter()\n    for v in values:\n        counter[v if v else \"(unknown)\"] += 1\n    return counter.most_common()\n\n\ndef render_table(title: str, rows: list[tuple[str, int]], total: int) -> str:\n    lines = [f\"### {title}\", \"\", \"| Value | Count | Share |\", \"|---|---:|---:|\"]\n    for label, count in rows:\n        share = (count / total * 100) if total else 0.0\n        lines.append(f\"| {label} | {count} | {share:.1f}% |\")\n    lines.append(\"\")\n    return \"\\n\".join(lines)\n\n\ndef analyze(rows: list[dict]) -> dict:\n    total = len(rows)\n    genders = histogram(first_present(r, GENDER_KEYS) for r in rows)\n    countries = histogram(first_present(r, COUNTRY_KEYS) for r in rows)\n    age_groups = histogram(first_present(r, AGEGROUP_KEYS) for r in rows)\n    clubs = histogram(first_present(r, CLUB_KEYS) for r in rows)\n    contests = histogram(first_present(r, CONTEST_KEYS) for r in rows)\n\n    derived_age_buckets: collections.Counter[str] = collections.Counter()\n    for r in rows:\n        raw = first_present(r, DOB_KEYS)\n        year = parse_year(raw) if raw else None\n        if year:\n            derived_age_buckets[derive_age_bucket(year)] += 1\n        else:\n            derived_age_buckets[\"(unknown)\"] += 1\n\n    return {\n        \"total\": total,\n        \"gender\": genders,\n        \"countries\": countries,\n        \"age_groups\": age_groups,\n        \"age_buckets_from_dob\": derived_age_buckets.most_common(),\n        \"clubs_top20\": clubs[:20],\n        \"club_count\": len([c for c, _ in clubs if c != \"(unknown)\"]),\n        \"contests\": contests,\n    }\n\n\ndef render_report(event_id: str, stats: dict) -> str:\n    total = stats[\"total\"]\n    out = [f\"# Race {event_id} — Participant Statistics\", \"\",\n           f\"**Total participants:** {total}\", \"\"]\n\n    if stats[\"contests\"]:\n        out.append(render_table(\"Contests\", stats[\"contests\"], total))\n    out.append(render_table(\"Gender\", stats[\"gender\"], total))\n    out.append(render_table(f\"Countries ({len([c for c, _ in stats['countries'] if c != '(unknown)'])} unique)\",\n                            stats[\"countries\"], total))\n    if stats[\"age_groups\"] and any(label != \"(unknown)\" for label, _ in stats[\"age_groups\"]):\n        out.append(render_table(\"Age groups (as published)\", stats[\"age_groups\"], total))\n    out.append(render_table(\"Age buckets (decades, derived from DOB)\",\n                            stats[\"age_buckets_from_dob\"], total))\n    if stats[\"clubs_top20\"]:\n        out.append(render_table(f\"Top clubs / teams (of {stats['club_count']} unique)\",\n                                stats[\"clubs_top20\"], total))\n\n    return \"\\n\".join(out).rstrip() + \"\\n\"\n\n\ndef main() -> int:\n    ap = argparse.ArgumentParser(description=__doc__)\n    ap.add_argument(\"input\", help=\"JSON file produced by scrape.py\")\n    ap.add_argument(\"--json\", action=\"store_true\", help=\"emit raw stats as JSON\")\n    ap.add_argument(\"--list\", default=None,\n                    help=\"only analyze a specific list name from the bundle\")\n    args = ap.parse_args()\n\n    with open(args.input, encoding=\"utf-8\") as fh:\n        bundle = json.load(fh)\n\n    event_id = bundle.get(\"event_id\", \"?\")\n    lists = bundle.get(\"lists\", {})\n    if args.list:\n        rows = lists.get(args.list, [])\n    else:\n        # Merge by RaceID/Bib if present, else just concatenate.\n        seen: dict[str, dict] = {}\n        rows = []\n        for name, items in lists.items():\n            for r in items:\n                pid = str(r.get(\"Bib\") or r.get(\"RaceID\") or r.get(\"ID\") or \"\")\n                if pid:\n                    if pid in seen:\n                        seen[pid].update(r)\n                    else:\n                        seen[pid] = dict(r)\n                        rows.append(seen[pid])\n                else:\n                    rows.append(r)\n\n    stats = analyze(rows)\n    if args.json:\n        json.dump(stats, sys.stdout, ensure_ascii=False, indent=2)\n        sys.stdout.write(\"\\n\")\n    else:\n        sys.stdout.write(render_report(str(event_id), stats))\n    return 0\n\n\nif __name__ == \"__main__\":\n    raise SystemExit(main())\n",
+    "structuredPatch": [
+      {
+        "oldStart": 156,
+        "oldLines": 6,
+        "newStart": 156,
+        "newLines": 13,
+        "lines": [
+          "                     rows.append(r)",
+          " ",
+          "     stats = analyze(rows)",
+          "+    # Force UTF-8 on stdout so non-ASCII race/club names don't break on",
+          "+    # consoles that default to a legacy code page (e.g. Windows cp1252).",
+          "+    try:",
+          "+        sys.stdout.reconfigure(encoding=\"utf-8\")",
+          "+    except (AttributeError, ValueError):",
+          "+        pass",
+          "+",
+          "     if args.json:",
+          "         json.dump(stats, sys.stdout, ensure_ascii=False, indent=2)",
+          "         sys.stdout.write(\"\\n\")"
+        ]
+      }
+    ],
+    "userModified": false,
+    "replaceAll": false
+  },
+  "tool_use_id": "toolu_01T3T39LgqW3Gu3a7y35RsVH",
+  "duration_ms": 4
+}

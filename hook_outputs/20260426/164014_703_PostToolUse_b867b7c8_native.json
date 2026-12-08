@@ -1,0 +1,21 @@
+{
+  "session_id": "b867b7c8-c033-49a4-be31-859229479f71",
+  "transcript_path": "C:\\Users\\budel\\.claude\\projects\\T--projects-Health-race-results\\b867b7c8-c033-49a4-be31-859229479f71.jsonl",
+  "cwd": "T:\\projects\\Health\\race-results",
+  "permission_mode": "auto",
+  "hook_event_name": "PostToolUse",
+  "tool_name": "Bash",
+  "tool_input": {
+    "command": "python -c \"\nimport json\nd = json.load(open(r'T:/projects/Health/race-results/data/_probe.json', encoding='utf-8'))\nprint('DataFields:', d.get('DataFields'))\nprint()\nprint('Group filters:', d.get('groupFilters'))\nprint()\ndata = d['data']\nfor k in list(data.keys())[:3]:\n    rows = data[k]\n    print(f'Group {k!r}: {len(rows)} rows')\n    if rows:\n        print('  row[0]:', rows[0])\n        print('  row[1]:', rows[1] if len(rows) > 1 else None)\n        print('  row[5]:', rows[5] if len(rows) > 5 else None)\ntotal = sum(len(rows) for rows in data.values())\nprint()\nprint('Total rows across all groups:', total)\n\"\n",
+    "description": "Inspect DataFields and totals"
+  },
+  "tool_response": {
+    "stdout": "DataFields: ['BIB', 'ID', '\"\"', 'LASTNAME', 'FIRSTNAME', 'GenderMF', 'NATION.IOCNAME', 'CLUB', 'Startblock', 'Startzeit', '\"BG(\" & [CONTEST.COLOR] & \")\"']\r\n\r\nGroup filters: [{'Type': 0, 'Value': '', 'Values': ['Trail Hunt Race', 'VTC - Vertical', 'YTR - Young Talents Race', 'K110 � Masters of Innsbruck', 'K85 � Heart of the Alps Ultra', 'K65 � Panorama Ultra Trail', 'K42 � Trailmarathon', 'K35 � Discovery Race', 'K25 � Trailhalbmarathon', 'K15 � Rookie Trailrun', 'K7 - Business Trail', 'Kids Trail']}]\r\n\r\nGroup '#1_Trail Hunt Race': 100 rows\r\n  row[0]: ['1', '25455', '', '', '', 'F', '', '', '', '', 'BG(#817F26)']\r\n  row[1]: ['2', '25456', '', '', '', 'F', '', '', '', '', 'BG(#817F26)']\r\n  row[5]: ['6', '25460', '', '', '', 'F', '', '', '', '', 'BG(#817F26)']\r\nGroup '#2_VTC - Vertical': 323 rows\r\n  row[0]: ['50080', '20539', '', 'Abel', 'Nadin', 'F', 'GER', '', 'G', '11:15', 'BG(#E95354)']\r\n  row[1]: ['50105', '21077', '', 'Albert', 'Marlene', 'F', '', 'Early Birds', 'A', '11:15', 'BG(#E95354)']\r\n  row[5]: ['50208', '24378', '', 'Bacher', 'Aaron', 'M', 'ITA', 'STMK Innsbruck Saggen', 'G', '11:15', 'BG(#E95354)']\r\nGroup '#3_YTR - Young Talents Race': 23 rows\r\n  row[0]: ['90011', '24513', '', 'Ambrosch', 'Tjade', 'M', 'GER', '', 'A', '15:00', 'BG(#CD9911)']\r\n  row[1]: ['90009', '24265', '', 'Au�erlechner', 'Daniel', 'M', 'AUT', 'Alpenblitz Absam', 'A', '15:00', 'BG(#CD9911)']\r\n  row[5]: ['90002', '19167', '', 'Ender-Riffler', 'Valentin', 'M', 'AUT', '', 'A', '15:00', 'BG(#CD9911)']\r\n\r\nTotal rows across all groups: 7650",
+    "stderr": "",
+    "interrupted": false,
+    "isImage": false,
+    "noOutputExpected": false
+  },
+  "tool_use_id": "toolu_01UPH9NGJqG7Q6SrKTZ87AJh",
+  "duration_ms": 150
+}
